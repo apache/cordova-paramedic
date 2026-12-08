@@ -1,5 +1,6 @@
 {
-    "platform": "browser@latest",
+    "platform": "browser",
+    "platformOverride": "github:apache/cordova-browser",
     "action": "run",
     "cleanUpAfterRun": true,
     "verbose": true
