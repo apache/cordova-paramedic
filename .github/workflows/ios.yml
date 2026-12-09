@@ -93,7 +93,7 @@ jobs:
 
       - name: Run npm install
         run: |
-          npm i -g cordova@latest ios-deploy@latest
+          npm i -g cordova@latest
           npm ci
 
       - name: Run paramedic install
