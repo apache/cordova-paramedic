@@ -19,15 +19,21 @@ name: Lint Test
 
 on:
   push:
+    branches:
+      - 'master'
+      - '[0-9]+.[0-9]+.x'
     paths:
       - '**.js'
       - '.eslint*'
-      - '.github/workflow/lint.yml'
+      - '.github/workflows/lint.yml'
+
   pull_request:
+    branches:
+      - '*'
     paths:
       - '**.js'
       - '.eslint*'
-      - '.github/workflow/lint.yml'
+      - '.github/workflows/lint.yml'
 
 permissions:
   contents: read
