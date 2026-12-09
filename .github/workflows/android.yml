@@ -96,12 +96,9 @@ jobs:
           node-version: ${{ env.node-version }}
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        env:
-          java-version: ${{ matrix.versions.java-version == '' && env.default_java-version || matrix.versions.java-version }}
-          java-distro: ${{ matrix.versions.java-distro == '' && env.default_java-distro || matrix.versions.java-distro }}
         with:
-          distribution: ${{ env.java-distro }}
-          java-version: ${{ env.java-version }}
+          distribution: ${{ matrix.versions.java-distro == '' && env.default_java-distro || matrix.versions.java-distro }}
+          java-version: ${{ matrix.versions.java-version == '' && env.default_java-version || matrix.versions.java-version }}
 
       - name: Enable KVM group perms
         run: |
