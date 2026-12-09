@@ -67,9 +67,10 @@ jobs:
             ios-version: 26.x
             xcode-version: 26.x
 
-          - os-version: xcode-27
-            ios-version: 27.x
-            xcode-version: 27.x
+          # Add once ios-deploy is updated or removed from cordova-ios
+          # - os-version: xcode-27
+          #   ios-version: 27.x
+          #   xcode-version: 27.x
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -93,7 +94,7 @@ jobs:
 
       - name: Run npm install
         run: |
-          npm i -g cordova@latest
+          npm i -g cordova@latest ios-deploy@latest
           npm ci
 
       - name: Run paramedic install
