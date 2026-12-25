@@ -26,6 +26,10 @@ on:
       - '**.md'
       - 'LICENSE'
       - '.eslint*'
+      - 'conf/pr/local/android-*'
+      - 'conf/pr/local/browser.config.json'
+      - 'src/android/**'
+      - 'src/browser/**'
 
   pull_request:
     branches:
@@ -34,6 +38,10 @@ on:
       - '**.md'
       - 'LICENSE'
       - '.eslint*'
+      - 'conf/pr/local/android-*'
+      - 'conf/pr/local/browser.config.json'
+      - 'src/android/**'
+      - 'src/browser/**'
 
 permissions:
   contents: read

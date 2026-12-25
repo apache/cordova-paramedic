@@ -26,6 +26,10 @@ on:
       - '**.md'
       - 'LICENSE'
       - '.eslint*'
+      - 'conf/pr/local/android-*'
+      - 'conf/pr/local/ios-*'
+      - 'src/android/**'
+      - 'src/ios/**'
 
   pull_request:
     branches:
@@ -34,6 +38,10 @@ on:
       - '**.md'
       - 'LICENSE'
       - '.eslint*'
+      - 'conf/pr/local/android-*'
+      - 'conf/pr/local/ios-*'
+      - 'src/android/**'
+      - 'src/ios/**'
 
 permissions:
   contents: read
