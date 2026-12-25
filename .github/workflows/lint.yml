@@ -67,3 +67,6 @@ jobs:
       - name: Run lint test
         run: |
           npm run lint
+
+      - name: Test device connection handling
+        run: node --test spec/connection.test.js

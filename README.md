@@ -57,7 +57,7 @@ Cordova Paramedic is currently used to automatically run all plugin tests on CI.
     - [Emulator/Device to use for tests](#emulatordevice-to-use-for-tests)
       - [`--target` (optional)](#--target-optional)
     - [Test configuration](#test-configuration)
-      - [`--timeout` (optional)](#--timeout-optional)
+      - [`--connectionTimeout` (optional)](#--connectiontimeout-optional)
       - [`--outputDir` (optional)](#--outputdir-optional)
       - [`--cleanUpAfterRun` (optional)](#--cleanupafterrun-optional)
       - [`--tccDb` (optional)](#--tccdb-optional)
@@ -214,7 +214,7 @@ cordova-paramedic --platform ios --plugin cordova-plugin-inappbrowser --plugin c
 
 #### `--verbose` (optional)
 
-Verbose mode. Display more information output
+Show additional diagnostics, including live output from the Cordova run command.
 
 ```shell
 cordova-paramedic --platform ios --plugin cordova-plugin-inappbrowser --verbose
@@ -254,13 +254,17 @@ cordova-paramedic --platform ios --plugin cordova-plugin-contacts --target "iPho
 
 ### Test configuration
 
-#### `--timeout` (optional)
+#### `--connectionTimeout` (optional)
 
-Time in millisecs to wait for tests to pass|fail (defaults to 10 minutes).
+Maximum time in milliseconds for the test app to open its first WebSocket connection to Paramedic. The default is 900000 (15 minutes). The timer starts after target selection and includes the build, simulator startup, installation and launch. It stops when the app connects. The overall run limit still applies while Jasmine runs.
+
+Set `connectionTimeout` in the configuration file or override it on the command line. Use a positive integer no greater than the overall run limit of 60 minutes (3600000 ms).
 
 ```shell
-cordova-paramedic --platform ios --plugin cordova-plugin-inappbrowser --timeout 30000
+cordova-paramedic --config ./pr/local/ios-26.x.config.json --plugin ./ --connectionTimeout 1200000
 ```
+
+The iOS 26 configuration also sets `bootSimulator` to `true` to start the selected simulator while Cordova builds the app. Other configurations leave simulator startup to Cordova by default. If early startup fails, Cordova still attempts deployment.
 
 #### `--outputDir` (optional)
 
