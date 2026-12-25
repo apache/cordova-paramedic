@@ -27,7 +27,7 @@ const { utilities } = require('./lib/utils');
 
 const USAGE = `Error missing args.
 
-cordova-paramedic --platform PLATFORM --plugin PATH [--justbuild --timeout MSECS --version ...]
+cordova-paramedic --platform PLATFORM --plugin PATH [--justbuild --connectionTimeout MSECS --version ...]
 
 --platform PLATFORM : the platform id. Currently supports 'ios', 'browser' 'android'.
     Path to platform can be specified as link to git repo like:
@@ -49,8 +49,7 @@ cordova-paramedic --platform PLATFORM --plugin PATH [--justbuild --timeout MSECS
 --skipMainTests : (optional) Do not run main (cordova-test-framework) tests
 --target : (optional) target to deploy to
 --tccDb : (optional) iOS only - specifies the path for the TCC.db file to be copied.
---timeout MSECS : (optional) time in millisecs to wait for tests to pass|fail
-    (defaults to 10 minutes)
+--connectionTimeout MSECS : time to wait for the first device connection (default 900000)
 --verbose : (optional) verbose mode. Display more information output
 --version : (optional) prints cordova-paramedic version and exits
 `;
@@ -71,6 +70,10 @@ if (!pathToParamedicConfig && (!argv.platform || !argv.plugin)) {
 const paramedicConfig = pathToParamedicConfig
     ? ParamedicConfig.parseFromFile(pathToParamedicConfig)
     : ParamedicConfig.parseFromArguments(argv);
+
+if (pathToParamedicConfig && argv.connectionTimeout !== undefined) {
+    paramedicConfig.setConnectionTimeout(argv.connectionTimeout);
+}
 
 if (argv.justBuild || argv.justbuild) {
     paramedicConfig.setAction('build');

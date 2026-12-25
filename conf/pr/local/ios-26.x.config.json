@@ -3,5 +3,6 @@
     "action": "run",
     "cleanUpAfterRun": true,
     "target": "iPhone-17, 26.\\d$",
+    "bootSimulator": true,
     "verbose": true
 }
