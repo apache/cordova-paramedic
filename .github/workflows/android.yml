@@ -26,6 +26,10 @@ on:
       - '**.md'
       - 'LICENSE'
       - '.eslint*'
+      - 'conf/pr/local/browser.config.json'
+      - 'conf/pr/local/ios-*'
+      - 'src/browser/**'
+      - 'src/ios/**'
 
   pull_request:
     branches:
@@ -34,6 +38,10 @@ on:
       - '**.md'
       - 'LICENSE'
       - '.eslint*'
+      - 'conf/pr/local/browser.config.json'
+      - 'conf/pr/local/ios-*'
+      - 'src/browser/**'
+      - 'src/ios/**'
 
 permissions:
   contents: read
